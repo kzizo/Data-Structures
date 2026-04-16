@@ -1,0 +1,193 @@
+#include <iostream>
+
+using namespace std;
+
+template <class T>
+class Node{
+public:
+	T data;
+	Node<T>* next;
+};
+
+template <class T>
+class Linkedlist{
+public:
+	Node<T>* head;
+	
+	Linkedlist()
+	{
+		head = NULL;
+	}
+
+
+	bool isEmpty() {
+		if (head == NULL) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+
+	void insertFirst(T value) {
+		Node<T>* newnode = new Node<T>();
+		newnode->data = value;
+
+		if (isEmpty()) {
+			newnode->next = NULL;
+			head = newnode;
+		}
+		else {
+			newnode->next = head;
+			head = newnode;
+		}
+	}
+
+	void display() {
+		Node<T>* temp;
+		temp = head;
+		while (temp != NULL) {
+			cout << temp->data << " ";
+			temp = temp->next;
+		}
+		cout << endl;
+	}
+
+	int count() {
+		int counter = 0;
+		Node<T>* temp;
+		temp = head;
+
+		while (temp != NULL) {
+			counter++;
+			temp = temp->next;
+		}
+
+		cout << "our Linkedlist has " << counter << " items.\n";
+		return counter;
+	}
+
+	bool isFound(T value) {
+		Node<T>* temp;
+		temp = head;
+
+		int index = 0;
+		while (temp != NULL) {
+			if (value == temp->data) {
+				return true;
+			}
+			index++;
+			temp = temp->next;
+		}
+		return false;
+	}
+
+	void insertBefore(T originalValue, T addedValue) {
+		if (isEmpty()) {
+			insertFirst(addedValue);
+		}
+		else if ((isFound(originalValue)) && (head->data == originalValue)) {
+			Node<T>* newnode = new Node<T>();
+			newnode->data = addedValue;
+			newnode->next = head;
+			head = newnode;
+		}
+		else if (isFound(originalValue)) {
+			Node<T>* newnode = new Node<T>();
+			newnode->data = addedValue;
+
+			
+			Node<T>* temp;
+			temp = head;
+
+			while (temp != NULL && temp->next->data != originalValue) {
+				temp = temp->next;
+			}
+			newnode->next = temp->next;
+			temp->next = newnode;
+		}
+		else {
+			cout << "There is no such an item " << originalValue << " to insert before.\n";
+		}
+	}
+
+	void append(T value) {
+		Node<T>* newnode = new Node<T>();
+		newnode->data = value;
+
+		if (isEmpty()) {
+			insertFirst(value);
+		}
+		else {
+			Node<T>* temp;
+			temp = head;
+
+			while (temp->next != NULL) {
+				temp = temp->next;
+			}
+			temp->next = newnode;
+			newnode->next = NULL;
+		}
+	}
+
+	void Delete(T value) {
+		if (isEmpty()) {
+			cout << "Sorry, There is no items to delete.\n";
+		}
+		else if (isFound(value) == false) {
+			cout << "Sorry, This item is not in your list.\n";
+		}
+		else if (head->data == value) {
+			Node<T>* delptr;
+			delptr = head;
+			head = head->next;
+			delete delptr;
+		}
+		else {
+			Node<T>* prev = NULL;
+			Node<T>* delptr = head;
+
+			while (delptr->data != value) {
+				prev = delptr;
+				delptr = delptr->next;
+			}
+			prev->next = delptr->next;
+			delete delptr;
+		}
+	}
+
+	void reverse() {
+		Node<T>* prev = NULL;
+		Node<T>* current = head;
+		Node<T>* next_2 = NULL;
+
+		while (current != NULL)
+		{
+			next_2 = current->next;
+			current->next = prev;
+			prev = current;
+			current = next_2;
+		}
+		head = prev;
+	}
+};
+
+
+
+int main() {
+	Linkedlist<int> lst;
+	int value = 0;
+	cout << "Enter -1 to stop inserting.\n";
+	while (value != -1) {
+		cout << "Please, Enter a new element.\n";
+		cin >> value;
+		if (value == -1) {
+			break;
+		}
+		else {
+			lst.insertFirst(value);
+		}
+	}
+
+	lst.display();
+}
